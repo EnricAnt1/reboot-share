@@ -30,6 +30,9 @@ coverage/
 *.lcov
 .nyc_output/
 
+# Temporary design exports
+stitch-export/
+
 # Editor and IDE configurations
 .vscode/*
 !.vscode/extensions.json
