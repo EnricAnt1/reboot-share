@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
 import { INITIAL_DEVICES } from './data/devices';
-import { Header } from './components/Header';
-import { StatsCards } from './components/StatsCards';
-import { DeviceRegistrationForm } from './components/DeviceRegistrationForm';
-import { DeviceTable } from './components/DeviceTable';
-import { NewDeviceModal } from './components/NewDeviceModal';
-import './App.css';
+import { StitchHeader } from './components/stitch/StitchHeader';
+import { StitchFooter } from './components/stitch/StitchFooter';
+import { InventariPage } from './components/stitch/InventariPage';
 
 const STORAGE_KEY = 'reboot_share_devices_inventory';
 
@@ -25,11 +22,12 @@ export default function App() {
     return INITIAL_DEVICES;
   });
 
-  const [activeFilter, setActiveFilter] = useState('Tots');
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentView, setCurrentView] = useState('inventari');
+  const [selectedDeviceId, setSelectedDeviceId] = useState('RB-SH-014');
+  const [searchQuery, setSearchQuery] = useState('');
   const [toastMessage, setToastMessage] = useState(null);
 
-  // Desa automàticament qualsevol canvi a localStorage
+  // Sincronització automàtica amb localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(devices));
@@ -49,9 +47,10 @@ export default function App() {
     setDevices((prev) =>
       prev.map((d) => (d.id === deviceId ? { ...d, status: newStatus } : d))
     );
-    showToast(`S'ha actualitzat l'estat del dispositiu ${deviceId} a "${newStatus}".`);
+    showToast(`S'ha actualitzat l'estat de ${deviceId} a "${newStatus}".`);
   };
 
+  // eslint-disable-next-line no-unused-vars
   const handleAddDevice = (newDevice) => {
     setDevices((prev) => [newDevice, ...prev]);
     showToast(`S'ha registrat el dispositiu ${newDevice.id} correctament.`);
@@ -67,88 +66,105 @@ export default function App() {
     showToast(`S'ha eliminat el dispositiu ${deviceId} de l'inventari.`);
   };
 
-  const handleResetData = () => {
-    setDevices(INITIAL_DEVICES);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_DEVICES));
-    } catch (error) {
-      console.error('Error desant dades a localStorage:', error);
-    }
-    setActiveFilter('Tots');
-    showToast("S'han restablert les dades de mostra originals.");
-  };
-
-  const isDefaultData =
-    devices.length === INITIAL_DEVICES.length &&
-    devices.every(
-      (d, i) =>
-        d.id === INITIAL_DEVICES[i]?.id &&
-        d.type === INITIAL_DEVICES[i]?.type &&
-        d.status === INITIAL_DEVICES[i]?.status
-    );
-
   return (
-    <div className="app-layout">
-      <Header
-        devices={devices}
-        onOpenNewModal={() => setIsModalOpen(true)}
-        onResetData={handleResetData}
-        isDefaultData={isDefaultData}
+    <div className="min-h-screen flex flex-col bg-background text-on-surface font-body-md antialiased">
+      {/* Google Stitch Top Navigation */}
+      <StitchHeader
+        currentView={currentView}
+        onNavigate={setCurrentView}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
       />
 
-      <main className="app-main">
-        <div className="dashboard-intro">
-          <div>
-            <h2 className="dashboard-heading">Tauler d'Inventari</h2>
-            <p className="dashboard-subheading">
-              Gestió i seguiment d'equips informàtics donats per a reutilització social
-            </p>
-          </div>
+      {/* Main Content Area */}
+      <main className="w-full pt-18 min-h-screen bg-background flex-1">
+        <div className="max-w-[80rem] mx-auto px-margin py-space-xl">
+          {currentView === 'inventari' && (
+            <InventariPage
+              devices={devices}
+              onNavigate={setCurrentView}
+              onSelectDevice={setSelectedDeviceId}
+              onUpdateStatus={handleUpdateStatus}
+              onDeleteDevice={handleDeleteDevice}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+            />
+          )}
+
+          {/* Placeholders for subsequent pages during step-by-step review */}
+          {currentView === 'alta-dequip' && (
+            <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-2xl text-center">
+              <span className="material-symbols-outlined text-4xl text-secondary mb-2">
+                add_circle
+              </span>
+              <h2 className="font-headline-lg text-headline-lg text-on-surface">
+                Alta d'un nou equip
+              </h2>
+              <p className="font-body-md text-on-surface-variant max-w-md mx-auto mt-2 mb-space-lg">
+                Pàgina 2 del disseny Stitch (es desenvoluparà un cop revisat l'Inventari).
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentView('inventari')}
+                className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg"
+              >
+                Tornar a l'Inventari
+              </button>
+            </div>
+          )}
+
+          {currentView === 'fitxa-dequip' && (
+            <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-2xl text-center">
+              <span className="material-symbols-outlined text-4xl text-primary mb-2">
+                fact_check
+              </span>
+              <h2 className="font-headline-lg text-headline-lg text-on-surface">
+                Fitxa de vida de l'equip ({selectedDeviceId})
+              </h2>
+              <p className="font-body-md text-on-surface-variant max-w-md mx-auto mt-2 mb-space-lg">
+                Pàgina 3 del disseny Stitch (es desenvoluparà en el següent pas).
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentView('inventari')}
+                className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg"
+              >
+                Tornar a l'Inventari
+              </button>
+            </div>
+          )}
+
+          {currentView === 'passaport' && (
+            <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-2xl text-center">
+              <span className="material-symbols-outlined text-4xl text-secondary mb-2">
+                verified
+              </span>
+              <h2 className="font-headline-lg text-headline-lg text-on-surface">
+                Passaport Digital de l'Equip (DPP) - {selectedDeviceId}
+              </h2>
+              <p className="font-body-md text-on-surface-variant max-w-md mx-auto mt-2 mb-space-lg">
+                Pàgina 4 del disseny Stitch (es desenvoluparà en el següent pas).
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentView('inventari')}
+                className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg"
+              >
+                Tornar a l'Inventari
+              </button>
+            </div>
+          )}
         </div>
-
-        {/* Recompte de dispositius per estat a la part superior */}
-        <StatsCards
-          devices={devices}
-          activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
-        />
-
-        {/* Formulari de registre de nou dispositiu */}
-        <DeviceRegistrationForm
-          devices={devices}
-          onAddDevice={handleAddDevice}
-        />
-
-        {/* Taula d'inventari amb desplegable per canviar l'estat de cada dispositiu */}
-        <DeviceTable
-          devices={devices}
-          activeStatusFilter={activeFilter}
-          onStatusFilterChange={setActiveFilter}
-          onUpdateStatus={handleUpdateStatus}
-          onDeleteDevice={handleDeleteDevice}
-        />
       </main>
 
-      <footer className="app-footer">
-        <div className="footer-content">
-          <p>
-            <strong>REBOOT Share</strong> — Projecte de reutilització tecnològica i economia circular.
-          </p>
-          <span className="footer-note">Dades persistides a localStorage (navegador local)</span>
-        </div>
-      </footer>
+      {/* Google Stitch Footer */}
+      <StitchFooter />
 
-      <NewDeviceModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onAddDevice={handleAddDevice}
-        existingIds={devices.map((d) => d.id)}
-      />
-
+      {/* Toast Notification */}
       {toastMessage && (
-        <div className="toast-notification" role="status" aria-live="polite">
-          <span className="toast-icon">✓</span>
-          <span className="toast-text">{toastMessage}</span>
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-surface-container-lowest text-on-surface px-4 py-3 rounded-DEFAULT border border-surface-container-high shadow-lg text-body-sm font-medium animate-bounce">
+          <span className="text-secondary font-bold">✓</span>
+          <span>{toastMessage}</span>
         </div>
       )}
     </div>

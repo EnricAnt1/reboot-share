@@ -4,9 +4,147 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>REBOOT Share - Gestió d'Inventari</title>
+    <title>REBOOT Share - Biblioteca de préstec i inventari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#000000",
+              "on-background": "#191c1d",
+              "on-tertiary-container": "#497cff",
+              "surface-variant": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed": "#00174b",
+              "inverse-on-surface": "#f0f1f2",
+              "error": "#ba1a1a",
+              "on-error-container": "#93000a",
+              "background": "#f8f9fa",
+              "secondary-fixed": "#95f8a7",
+              "inverse-primary": "#bec6e0",
+              "tertiary-fixed": "#dbe1ff",
+              "secondary-fixed-dim": "#79db8d",
+              "tertiary-container": "#00174b",
+              "primary-fixed-dim": "#bec6e0",
+              "on-error": "#ffffff",
+              "on-surface": "#191c1d",
+              "primary-container": "#131b2e",
+              "surface-tint": "#565e74",
+              "surface-bright": "#f8f9fa",
+              "outline-variant": "#c6c6cd",
+              "outline": "#76777d",
+              "primary": "#000000",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "primary-fixed": "#dae2fd",
+              "secondary": "#006d30",
+              "on-surface-variant": "#45464d",
+              "on-secondary-fixed-variant": "#005323",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary": "#ffffff",
+              "surface": "#f8f9fa",
+              "surface-container-low": "#f3f4f5",
+              "on-primary-fixed-variant": "#3f465c",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#007233",
+              "secondary-container": "#92f5a4",
+              "on-primary-fixed": "#131b2e",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#003ea8",
+              "tertiary-fixed-dim": "#b4c5ff",
+              "surface-dim": "#d9dadb",
+              "on-secondary-fixed": "#00210a",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#7c839b",
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+            spacing: {
+              "18": "4.5rem",
+              "space-sm": "0.5rem",
+              "margin-mobile": "1rem",
+              margin: "2rem",
+              "gutter-mobile": "1rem",
+              "space-md": "1rem",
+              "space-xl": "2rem",
+              "space-xs": "0.25rem",
+              "space-lg": "1.5rem",
+              gutter: "1.5rem",
+              "space-2xl": "3rem",
+            },
+            fontFamily: {
+              "body-md": ["Plus Jakarta Sans", "sans-serif"],
+              badge: ["Plus Jakarta Sans", "sans-serif"],
+              "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+              "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
+              "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+              "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+              "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+              "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+              "label-md": ["Plus Jakarta Sans", "sans-serif"],
+              "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            fontSize: {
+              "body-md": ["1rem", { lineHeight: "1.5rem", fontWeight: "400" }],
+              badge: [
+                "0.6875rem",
+                { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "700" },
+              ],
+              "headline-lg-mobile": [
+                "1.625rem",
+                { lineHeight: "2.125rem", letterSpacing: "-0.02em", fontWeight: "700" },
+              ],
+              "headline-sm": [
+                "1.25rem",
+                { lineHeight: "1.75rem", letterSpacing: "-0.01em", fontWeight: "600" },
+              ],
+              "body-lg": ["1.125rem", { lineHeight: "1.75rem", fontWeight: "400" }],
+              "body-sm": ["0.875rem", { lineHeight: "1.25rem", fontWeight: "400" }],
+              "headline-md": [
+                "1.5rem",
+                { lineHeight: "2rem", letterSpacing: "-0.015em", fontWeight: "600" },
+              ],
+              "headline-lg": [
+                "2rem",
+                { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" },
+              ],
+              "label-md": [
+                "0.75rem",
+                { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" },
+              ],
+              "label-lg": [
+                "0.875rem",
+                { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "600" },
+              ],
+              display: [
+                "3rem",
+                { lineHeight: "3.5rem", letterSpacing: "-0.03em", fontWeight: "800" },
+              ],
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
+  <body class="bg-background font-body-md text-on-surface antialiased m-0 p-0">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
