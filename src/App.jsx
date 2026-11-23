@@ -5,6 +5,7 @@ import { StitchFooter } from './components/stitch/StitchFooter';
 import { InventariPage } from './components/stitch/InventariPage';
 import { AltaEquipPage } from './components/stitch/AltaEquipPage';
 import { FitxaVidaPage } from './components/stitch/FitxaVidaPage';
+import { PassaportPage } from './components/stitch/PassaportPage';
 
 const STORAGE_KEY = 'reboot_share_devices_inventory';
 
@@ -109,24 +110,11 @@ export default function App() {
           )}
 
           {currentView === 'passaport' && (
-            <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-2xl text-center">
-              <span className="material-symbols-outlined text-4xl text-secondary mb-2">
-                verified
-              </span>
-              <h2 className="font-headline-lg text-headline-lg text-on-surface">
-                Passaport Digital de l'Equip (DPP) - {selectedDeviceId}
-              </h2>
-              <p className="font-body-md text-on-surface-variant max-w-md mx-auto mt-2 mb-space-lg">
-                Pàgina 4 del disseny Stitch (es desenvoluparà en el següent pas).
-              </p>
-              <button
-                type="button"
-                onClick={() => setCurrentView('inventari')}
-                className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg"
-              >
-                Tornar a l'Inventari
-              </button>
-            </div>
+            <PassaportPage
+              deviceId={selectedDeviceId}
+              devices={devices}
+              onNavigate={setCurrentView}
+            />
           )}
         </div>
       </main>
