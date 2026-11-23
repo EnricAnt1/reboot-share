@@ -4,6 +4,7 @@ import { StitchHeader } from './components/stitch/StitchHeader';
 import { StitchFooter } from './components/stitch/StitchFooter';
 import { InventariPage } from './components/stitch/InventariPage';
 import { AltaEquipPage } from './components/stitch/AltaEquipPage';
+import { FitxaVidaPage } from './components/stitch/FitxaVidaPage';
 
 const STORAGE_KEY = 'reboot_share_devices_inventory';
 
@@ -100,24 +101,11 @@ export default function App() {
           )}
 
           {currentView === 'fitxa-dequip' && (
-            <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-2xl text-center">
-              <span className="material-symbols-outlined text-4xl text-primary mb-2">
-                fact_check
-              </span>
-              <h2 className="font-headline-lg text-headline-lg text-on-surface">
-                Fitxa de vida de l'equip ({selectedDeviceId})
-              </h2>
-              <p className="font-body-md text-on-surface-variant max-w-md mx-auto mt-2 mb-space-lg">
-                Pàgina 3 del disseny Stitch (es desenvoluparà en el següent pas).
-              </p>
-              <button
-                type="button"
-                onClick={() => setCurrentView('inventari')}
-                className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg"
-              >
-                Tornar a l'Inventari
-              </button>
-            </div>
+            <FitxaVidaPage
+              deviceId={selectedDeviceId}
+              devices={devices}
+              onNavigate={setCurrentView}
+            />
           )}
 
           {currentView === 'passaport' && (
