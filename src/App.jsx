@@ -3,6 +3,7 @@ import { INITIAL_DEVICES } from './data/devices';
 import { StitchHeader } from './components/stitch/StitchHeader';
 import { StitchFooter } from './components/stitch/StitchFooter';
 import { InventariPage } from './components/stitch/InventariPage';
+import { AltaEquipPage } from './components/stitch/AltaEquipPage';
 
 const STORAGE_KEY = 'reboot_share_devices_inventory';
 
@@ -50,7 +51,6 @@ export default function App() {
     showToast(`S'ha actualitzat l'estat de ${deviceId} a "${newStatus}".`);
   };
 
-  // eslint-disable-next-line no-unused-vars
   const handleAddDevice = (newDevice) => {
     setDevices((prev) => [newDevice, ...prev]);
     showToast(`S'ha registrat el dispositiu ${newDevice.id} correctament.`);
@@ -91,26 +91,12 @@ export default function App() {
             />
           )}
 
-          {/* Placeholders for subsequent pages during step-by-step review */}
           {currentView === 'alta-dequip' && (
-            <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-2xl text-center">
-              <span className="material-symbols-outlined text-4xl text-secondary mb-2">
-                add_circle
-              </span>
-              <h2 className="font-headline-lg text-headline-lg text-on-surface">
-                Alta d'un nou equip
-              </h2>
-              <p className="font-body-md text-on-surface-variant max-w-md mx-auto mt-2 mb-space-lg">
-                Pàgina 2 del disseny Stitch (es desenvoluparà un cop revisat l'Inventari).
-              </p>
-              <button
-                type="button"
-                onClick={() => setCurrentView('inventari')}
-                className="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg"
-              >
-                Tornar a l'Inventari
-              </button>
-            </div>
+            <AltaEquipPage
+              devices={devices}
+              onAddDevice={handleAddDevice}
+              onNavigate={setCurrentView}
+            />
           )}
 
           {currentView === 'fitxa-dequip' && (
