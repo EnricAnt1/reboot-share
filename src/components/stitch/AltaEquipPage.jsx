@@ -133,7 +133,7 @@ export function AltaEquipPage({ devices, onAddDevice, onNavigate }) {
   return (
     <div className="w-full max-w-7xl mx-auto pb-space-2xl">
       {/* Breadcrumb & Process Badge */}
-      <div className="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+      <div className="flex flex-wrap items-start sm:items-center justify-between gap-space-sm mb-space-lg">
         <div className="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
           <button
             type="button"
@@ -148,14 +148,15 @@ export function AltaEquipPage({ devices, onAddDevice, onNavigate }) {
         </div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-md text-label-md">
           <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-          <span>Pas 1 de 2: Registre inicial de maquinari</span>
+          <span className="hidden sm:inline">Pas 1 de 2: Registre inicial de maquinari</span>
+          <span className="sm:hidden">Pas 1 de 2</span>
         </div>
       </div>
 
       {/* Main Two-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md lg:gap-gutter items-start">
         {/* Primary Card: Intake Form */}
-        <div className="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] p-space-lg md:p-space-xl">
+        <div className="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] p-4 sm:p-space-lg md:p-space-xl">
           {/* Header */}
           <div className="mb-space-xl">
             <div className="flex items-center gap-2 text-secondary mb-2">
@@ -468,7 +469,7 @@ export function AltaEquipPage({ devices, onAddDevice, onNavigate }) {
         {/* Right Column: Volunteer Onboarding Guide & Tips */}
         <div className="lg:col-span-4 flex flex-col gap-space-lg">
           {/* Checklist Card */}
-          <div className="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] p-space-lg">
+          <div className="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] p-4 sm:p-space-lg">
             <div className="flex items-center gap-2 text-on-surface mb-space-md">
               <span className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
                 <span className="material-symbols-outlined text-[18px]">fact_check</span>
@@ -535,7 +536,7 @@ export function AltaEquipPage({ devices, onAddDevice, onNavigate }) {
           </div>
 
           {/* Technical Station Workflow Card */}
-          <div className="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] p-space-lg">
+          <div className="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] p-4 sm:p-space-lg">
             <div className="flex items-center justify-between mb-space-sm">
               <span className="font-label-lg text-label-lg text-on-surface font-semibold">
                 Cua de diagnosi avui

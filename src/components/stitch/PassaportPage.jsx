@@ -96,7 +96,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-space-sm flex-wrap shrink-0">
+          <div className="flex items-center gap-space-sm flex-wrap w-full md:w-auto shrink-0">
             <button
               onClick={() => window.print()}
               type="button"
@@ -125,9 +125,9 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
         </div>
 
         {/* Main Identity Card: Asymmetric Feature Hero */}
-        <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col lg:flex-row items-stretch gap-space-xl">
+        <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col lg:flex-row items-stretch gap-space-lg lg:gap-space-xl">
           {/* Device image container */}
-          <div className="lg:w-5/12 relative rounded-2xl overflow-hidden bg-surface-container-low min-h-[260px] flex items-center justify-center">
+          <div className="lg:w-5/12 relative rounded-2xl overflow-hidden bg-surface-container-low min-h-[200px] sm:min-h-[260px] flex items-center justify-center">
             <img
               alt={`Fotografia de ${device.brandModel} en banc de treball REBOOT Share`}
               className="w-full h-full object-cover object-center max-h-[340px]"
@@ -230,7 +230,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
           {/* Left Column (8 cols): Diagnostic Specs, Data Erasure, and Environmental Lifecycle */}
           <div className="lg:col-span-8 flex flex-col gap-space-lg">
             {/* Module 1: Diagnostic Tests (3/3) */}
-            <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
+            <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
               <div className="flex items-center justify-between pb-space-xs flex-wrap gap-2">
                 <div className="flex items-center gap-space-sm">
                   <div className="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">
@@ -364,7 +364,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
             </div>
 
             {/* Module 2: Data Sanitization (Esborrat de dades verificat) */}
-            <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
+            <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
               <div className="flex items-start justify-between flex-wrap gap-space-sm">
                 <div className="flex items-center gap-space-sm">
                   <div className="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">
@@ -412,7 +412,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
             </div>
 
             {/* Module 3: Environmental Impact Metric (Pendent de calcular) */}
-            <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
+            <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
               <div className="flex items-center justify-between flex-wrap gap-space-sm">
                 <div className="flex items-center gap-space-sm">
                   <div className="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold">
@@ -452,7 +452,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
           {/* Right Column (4 cols): Loan Terms, Verification QR & Custody Card */}
           <div className="lg:col-span-4 flex flex-col gap-space-lg">
             {/* Module 4: Loan Conditions (Condicions del préstec) */}
-            <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
+            <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
               <div className="flex items-center gap-space-sm pb-space-xs">
                 <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">
                   <span className="material-symbols-outlined text-[18px]">calendar_today</span>
@@ -541,7 +541,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
             </div>
 
             {/* Module 5: Physical QR Tag & Digital Passport Scan */}
-            <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col items-center text-center gap-space-md">
+            <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col items-center text-center gap-space-md">
               <div className="flex flex-col items-center gap-1">
                 <span className="font-badge text-badge px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-bold">
                   ETIQUETA FÍSICA RFID / QR
@@ -622,7 +622,7 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
         </div>
 
         {/* Bottom History & Custody Log */}
-        <div className="bg-surface-container-lowest rounded-3xl p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
+        <div className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg shadow-sm border border-surface-container-high/60 flex flex-col gap-space-md">
           <div className="flex items-center justify-between flex-wrap gap-space-sm pb-space-xs">
             <div className="flex items-center gap-space-sm">
               <div className="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold">
@@ -637,8 +637,8 @@ export function PassaportPage({ deviceId, devices, onNavigate }) {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left font-body-sm text-body-sm">
+          <div className="overflow-x-auto -mx-4 sm:mx-0">
+            <table className="w-full text-left font-body-sm text-body-sm min-w-[560px]">
               <thead>
                 <tr className="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider bg-surface-container-low/60 rounded-xl">
                   <th className="py-3 px-4 rounded-l-xl">Data</th>

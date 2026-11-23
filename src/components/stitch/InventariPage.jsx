@@ -102,7 +102,7 @@ export function InventariPage({
   return (
     <div className="w-full">
       {/* Targeta Gran Principal Blanca (Stitch) */}
-      <div className="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl md:p-space-2xl transition-all">
+      <div className="bg-surface-container-lowest rounded-lg shadow-sm p-4 sm:p-space-lg lg:p-space-xl transition-all">
         {/* Capçalera Principal de la Secció */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg mb-space-xl">
           <div className="space-y-space-xs">
@@ -126,7 +126,7 @@ export function InventariPage({
         </div>
 
         {/* Resum d'estats superior (KPIs en català) */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-space-sm mb-space-lg">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-space-sm mb-space-lg">
           {/* Total equips */}
           <button
             type="button"
@@ -252,7 +252,7 @@ export function InventariPage({
             </div>
 
             {/* Cerca i selectors de categoria */}
-            <div className="flex items-center gap-space-sm w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm w-full sm:w-auto">
               <div className="relative flex-1 sm:w-64">
                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">
                   search
@@ -289,7 +289,7 @@ export function InventariPage({
 
         {/* Taula d'Equips Neta i Constrastada */}
         <div className="w-full overflow-x-auto rounded-DEFAULT border border-surface-container-high/60">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-left border-collapse min-w-[640px]">
             <thead>
               <tr className="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider border-b border-surface-container-high">
                 <th className="py-3 px-4">ID de l'equip</th>

@@ -115,11 +115,11 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
         </div>
 
         {/* Secondary Action Buttons */}
-        <div className="flex items-center gap-space-sm shrink-0">
+        <div className="flex items-center gap-space-sm flex-wrap w-full sm:w-auto shrink-0">
           <button
             type="button"
             onClick={() => onNavigate('passaport')}
-            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl px-5 py-2.5 font-medium flex items-center gap-2 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+            className="w-full sm:w-auto bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl px-5 py-2.5 font-medium flex items-center justify-center gap-2 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px] text-slate-600">verified</span>
             <span>Veure Passaport</span>
@@ -127,7 +127,7 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
           <button
             type="button"
             onClick={() => alert(`S'ha iniciat la sol·licitud de préstec per a l'equip ${device.id}.`)}
-            className="bg-primary text-on-primary hover:bg-primary-container rounded-xl px-5 py-2.5 font-medium flex items-center gap-2 shadow-sm transition-all cursor-pointer border-0"
+            className="w-full sm:w-auto bg-primary text-on-primary hover:bg-primary-container rounded-xl px-5 py-2.5 font-medium flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-0"
           >
             <span className="material-symbols-outlined text-[20px]">assignment_turned_in</span>
             <span>Sol·licitar Préstec</span>
@@ -136,11 +136,11 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
       </div>
 
       {/* Bento Layout Grid for Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-space-xl items-start">
         {/* Left Column: Card 1 (Dades bàsiques) & Photo Preview */}
-        <div className="lg:col-span-5 flex flex-col gap-space-xl">
+        <div className="lg:col-span-5 flex flex-col gap-space-lg lg:gap-space-xl">
           {/* Targeta 1: Dades Bàsiques de l'Equip */}
-          <section className="bg-surface-container-lowest rounded-3xl p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
+          <section className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg lg:p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-space-sm">
                 <span className="w-10 h-10 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary">
@@ -249,9 +249,9 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
         </div>
 
         {/* Right Column: Card 2 (Proves tècniques) & Card 3 (Historial) */}
-        <div className="lg:col-span-7 flex flex-col gap-space-xl">
+        <div className="lg:col-span-7 flex flex-col gap-space-lg lg:gap-space-xl">
           {/* Targeta 2: Resultat de les proves i verificacions tècniques */}
-          <section className="bg-surface-container-lowest rounded-3xl p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
+          <section className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg lg:p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-space-sm">
                 <span className="w-10 h-10 rounded-2xl bg-secondary-container/40 flex items-center justify-center text-secondary">
@@ -400,7 +400,7 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
           </section>
 
           {/* Targeta 3: Historial d'actuacions en format llista cronològica */}
-          <section className="bg-surface-container-lowest rounded-3xl p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
+          <section className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg lg:p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-space-sm">
                 <span className="w-10 h-10 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary">

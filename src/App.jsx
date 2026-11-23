@@ -80,7 +80,7 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="w-full pt-18 min-h-screen bg-background flex-1">
-        <div className="max-w-[80rem] mx-auto px-margin py-space-xl">
+        <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 py-space-md sm:py-space-xl">
           {currentView === 'inventari' && (
             <InventariPage
               devices={devices}
