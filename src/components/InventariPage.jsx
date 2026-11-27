@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import provesData from '../data/proves.json';
 
 export function InventariPage({
   devices,
@@ -23,6 +24,12 @@ export function InventariPage({
       diagnosi: devices.filter((d) => d.status === 'Diagnosi').length,
       prestat: devices.filter((d) => d.status === 'Prestat').length,
     };
+  }, [devices]);
+
+  // Proves d'equips que no són a l'inventari
+  const unmatchedProves = useMemo(() => {
+    const deviceIdSet = new Set(devices.map((d) => d.id));
+    return provesData.filter((p) => !deviceIdSet.has(p.deviceId));
   }, [devices]);
 
   // Filter devices
@@ -461,6 +468,87 @@ export function InventariPage({
           </div>
         </div>
       </div>
+
+      {/* Secció de proves d'equips que no són a l'inventari */}
+      {unmatchedProves.length > 0 && (
+        <div className="bg-surface-container-lowest rounded-lg shadow-sm p-4 sm:p-space-lg lg:p-space-xl mt-space-xl transition-all">
+          <div className="flex items-center justify-between gap-space-md mb-space-lg">
+            <div className="space-y-space-xs">
+              <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+                Proves d'equips que no són a l'inventari
+              </h2>
+              <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                Resultats de proves rebudes del banc de treball corresponents a identificadors de dispositius no registrats al catàleg actiu.
+              </p>
+            </div>
+            <span className="font-badge text-badge px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-bold shrink-0">
+              {unmatchedProves.length} {unmatchedProves.length === 1 ? 'prova no vinculada' : 'proves no vinculades'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+            {unmatchedProves.map((p) => (
+              <div
+                key={`${p.deviceId}-${p.test}`}
+                className="p-space-md rounded-2xl bg-surface-container-low flex flex-col gap-space-sm border border-surface-container-high/60 transition-all hover:bg-surface-container"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-label-lg text-label-lg font-bold text-on-surface font-mono">
+                      {p.deviceId}
+                    </span>
+                    <span className="font-label-md text-label-md font-semibold text-on-surface-variant">
+                      Prova #{p.test}
+                    </span>
+                  </div>
+                  <div>
+                    {p.result === 'Apte' ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-badge tracking-wide font-bold bg-[#ECFDF5] text-[#15803D]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]"></span>
+                        Apte
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-badge tracking-wide font-bold bg-[#EFF6FF] text-[#2563EB]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                        Diagnosi
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-space-sm pt-1">
+                  <div className="p-2.5 rounded-xl bg-surface-container-lowest flex flex-col">
+                    <span className="font-label-md text-label-md text-on-surface-variant">
+                      Temp. màxima
+                    </span>
+                    <span className="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">
+                      {p.maxTempC} °C
+                    </span>
+                  </div>
+
+                  <div className="p-2.5 rounded-xl bg-surface-container-lowest flex flex-col">
+                    <span className="font-label-md text-label-md text-on-surface-variant">
+                      Bateria
+                    </span>
+                    <span className="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">
+                      {p.batteryPct} %
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-surface-container-lowest flex flex-col justify-center mt-1">
+                  <span className="font-label-md text-label-md text-on-surface-variant">
+                    Motius
+                  </span>
+                  <span className="font-body-sm text-body-sm text-on-surface mt-0.5">
+                    {p.reasons && p.reasons.length > 0 ? p.reasons.join(', ') : 'Cap motiu registrat'}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

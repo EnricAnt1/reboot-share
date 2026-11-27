@@ -42,6 +42,10 @@ All user-facing interfaces, labels, and status indicators are localized in **Cat
   - Inline status changer dropdown for every device row.
   - Visual status chips with dedicated color coding and icons.
 
+- **Proves del banc IoT i equips fora d'inventari**:
+  - Integració de resultats del banc de diagnosi IoT (`proves.json`) a la fitxa de vida (`FitxaVidaPage`), mostrant temperatura màxima, percentatge de bateria, estat i motius, amb validació humana per aplicar el resultat.
+  - Secció específica a `InventariPage` sota el títol **"Proves d'equips que no són a l'inventari"** que llista les lectures de proves d'identificadors no registrats al catàleg actiu (renderitzant-se només si n'hi ha).
+
 ---
 
 ## 🚀 Getting Started Locally
