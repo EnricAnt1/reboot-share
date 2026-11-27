@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { INITIAL_DEVICES } from './data/devices';
-import { StitchHeader } from './components/stitch/StitchHeader';
-import { StitchFooter } from './components/stitch/StitchFooter';
-import { InventariPage } from './components/stitch/InventariPage';
-import { AltaEquipPage } from './components/stitch/AltaEquipPage';
-import { FitxaVidaPage } from './components/stitch/FitxaVidaPage';
-import { PassaportPage } from './components/stitch/PassaportPage';
+import { StitchHeader } from './components/StitchHeader';
+import { StitchFooter } from './components/StitchFooter';
+import { InventariPage } from './components/InventariPage';
+import { AltaEquipPage } from './components/AltaEquipPage';
+import { FitxaVidaPage } from './components/FitxaVidaPage';
+import { PassaportPage } from './components/PassaportPage';
 
 const STORAGE_KEY = 'reboot_share_devices_inventory';
 

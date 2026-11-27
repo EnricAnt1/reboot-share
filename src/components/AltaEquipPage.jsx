@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef } from 'react';
-import { saveDeviceImage } from '../../data/imageStorage';
+import { saveDeviceImage } from '../data/imageStorage';
 
 function getNextDeviceId(devices) {
   let maxNum = 0;

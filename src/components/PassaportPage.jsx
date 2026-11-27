@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getDeviceImage } from '../../data/imageStorage';
+import { getDeviceImage } from '../data/imageStorage';
 
 export function PassaportPage({ deviceId, devices, onNavigate }) {
   const [dbPhotoUrl, setDbPhotoUrl] = useState(null);
