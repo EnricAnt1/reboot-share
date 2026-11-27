@@ -106,6 +106,7 @@ export default function App() {
               deviceId={selectedDeviceId}
               devices={devices}
               onNavigate={setCurrentView}
+              onUpdateStatus={handleUpdateStatus}
             />
           )}
 
