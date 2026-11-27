@@ -363,7 +363,7 @@ export function InventariPage({
                           }}
                           className="font-label-lg text-label-lg text-on-surface hover:text-secondary transition-colors underline underline-offset-4 cursor-pointer bg-transparent border-0"
                         >
-                          Veure fitxa
+                          Fitxa de vida
                         </button>
                         <button
                           type="button"

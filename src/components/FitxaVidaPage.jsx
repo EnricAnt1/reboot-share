@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { getDeviceImage } from '../data/imageStorage';
+import provesData from '../data/proves.json';
 
 export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
   const [dbPhotoUrl, setDbPhotoUrl] = useState(null);
@@ -15,6 +16,13 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
     location: 'Prestatge A2 - Punt Comunitari Poblenou',
     notes: 'Revisat i preparat amb programari lliure.',
   };
+
+  // Filtra i ordena les proves del banc IoT associades a aquest dispositiu (més nou primer)
+  const deviceProves = useMemo(() => {
+    return provesData
+      .filter((p) => p.deviceId === device.id)
+      .sort((a, b) => b.test - a.test);
+  }, [device.id]);
 
   // Carrega la foto de IndexedDB si en té
   useEffect(() => {
@@ -397,6 +405,99 @@ export function FitxaVidaPage({ deviceId, devices, onNavigate }) {
                 <span>Certificat</span>
               </button>
             </div>
+          </section>
+
+          {/* Targeta Proves Banc IoT REBOOT */}
+          <section className="bg-surface-container-lowest rounded-3xl p-4 sm:p-space-lg lg:p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col gap-space-lg">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-space-sm">
+                <span className="w-10 h-10 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-[22px]">developer_board</span>
+                </span>
+                <div>
+                  <p className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">
+                    Banc de Proves IoT
+                  </p>
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold">
+                    Lectures del banc de diagnosi
+                  </h2>
+                </div>
+              </div>
+              <span className="font-badge text-badge px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-bold">
+                {deviceProves.length} {deviceProves.length === 1 ? 'prova' : 'proves'}
+              </span>
+            </div>
+
+            {deviceProves.length === 0 ? (
+              <div className="p-space-lg rounded-2xl bg-surface-container-low flex flex-col items-center justify-center text-center gap-2 py-8">
+                <span className="material-symbols-outlined text-outline text-[32px]">science</span>
+                <p className="font-body-md text-body-md text-on-surface-variant font-medium">
+                  Encara no té proves
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-space-md">
+                {deviceProves.map((p) => (
+                  <div
+                    key={p.test}
+                    className="p-space-md rounded-2xl bg-surface-container-low flex flex-col gap-space-sm border border-surface-container-high/60 transition-all hover:bg-surface-container"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-label-lg text-label-lg font-bold text-on-surface">
+                          Prova #{p.test}
+                        </span>
+                        <span className="font-label-md text-label-md font-mono text-on-surface-variant">
+                          ({p.bench})
+                        </span>
+                      </div>
+                      <div>
+                        {p.result === 'Apte' ? (
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-badge tracking-wide font-bold bg-[#ECFDF5] text-[#15803D]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]"></span>
+                            Apte
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-badge tracking-wide font-bold bg-[#EFF6FF] text-[#2563EB]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                            Diagnosi
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-sm pt-1">
+                      <div className="p-2.5 rounded-xl bg-surface-container-lowest flex flex-col">
+                        <span className="font-label-md text-label-md text-on-surface-variant">
+                          Temp. màxima
+                        </span>
+                        <span className="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">
+                          {p.maxTempC} °C
+                        </span>
+                      </div>
+
+                      <div className="p-2.5 rounded-xl bg-surface-container-lowest flex flex-col">
+                        <span className="font-label-md text-label-md text-on-surface-variant">
+                          Bateria
+                        </span>
+                        <span className="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">
+                          {p.batteryPct} %
+                        </span>
+                      </div>
+
+                      <div className="col-span-2 sm:col-span-1 p-2.5 rounded-xl bg-surface-container-lowest flex flex-col justify-center">
+                        <span className="font-label-md text-label-md text-on-surface-variant">
+                          Motius
+                        </span>
+                        <span className="font-body-sm text-body-sm text-on-surface mt-0.5">
+                          {p.reasons && p.reasons.length > 0 ? p.reasons.join(', ') : 'Cap motiu registrat'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
 
           {/* Targeta 3: Historial d'actuacions en format llista cronològica */}
